@@ -1,0 +1,11 @@
+max_clients: 200
+server_id: web01
+
+
+#ansible-playbook playbooks/deploy.yml -i inventory/dev/hosts
+# 1️⃣ Inventory identifies servers
+# 2️⃣ Playbook calls roles
+# 3️⃣ Roles install software
+# 4️⃣ Templates generate configuration files
+# 5️⃣ Configuration is copied to servers
+# 6️⃣ Services start/restart

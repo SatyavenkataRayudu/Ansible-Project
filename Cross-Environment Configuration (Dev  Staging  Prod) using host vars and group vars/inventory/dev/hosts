@@ -1,0 +1,9 @@
+[web_servers]
+dev-web01 ansible_host=10.0.1.10
+dev-web02 ansible_host=10.0.1.11
+
+[app_servers]
+dev-app01 ansible_host=10.0.1.20
+
+[db_servers]
+dev-db01 ansible_host=10.0.1.30

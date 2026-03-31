@@ -1,0 +1,20 @@
+---
+- name: Set timezone
+  ansible.builtin.command: timedatectl set-timezone {{ timezone }}
+  args:
+    creates: /etc/localtime  # just to avoid re-running blindly
+  become: true
+
+- name: Update apt cache
+  ansible.builtin.apt:
+    update_cache: yes
+  when: ansible_os_family == "Debian"
+
+- name: Install basic packages
+  ansible.builtin.package:
+    name:
+      - git
+      - curl
+      - unzip
+      - python3-pip
+    state: present

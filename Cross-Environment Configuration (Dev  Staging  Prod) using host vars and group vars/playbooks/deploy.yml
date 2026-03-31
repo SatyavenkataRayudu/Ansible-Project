@@ -1,0 +1,24 @@
+- name: Configure Web Servers
+  hosts: web_servers
+  roles:
+    - web
+
+- name: Configure App Servers
+  hosts: app_servers
+  roles:
+    - app
+
+- name: Configure Database Servers
+  hosts: db_servers
+  roles:
+    - db
+
+
+# ssh web-server
+# install nginx
+
+# ssh app-server
+# copy app config
+
+# ssh db-server
+# install mysql

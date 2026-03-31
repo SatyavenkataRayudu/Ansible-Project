@@ -1,0 +1,4 @@
+web_port: 8080
+nginx_worker_processes: 2
+environment: dev
+api_url: "https://dev-api.company.com"

@@ -1,0 +1,6 @@
+dns_server: "10.1.1.5"
+firewall_allowed_ports:
+  - 22
+  - 80
+  - 443
+timezone: "Asia/Kolkata"

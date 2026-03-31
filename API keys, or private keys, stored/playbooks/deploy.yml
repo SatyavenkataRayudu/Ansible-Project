@@ -1,0 +1,26 @@
+- name: Configure application server
+  hosts: app
+
+  vars_files:
+    - inventory/secure_inventory.yml
+
+  tasks:
+
+    - name: Create DB connection config
+      copy:
+        dest: /opt/app/db.conf
+        content: |
+          DB_HOST={{ db_host }}
+          DB_USER={{ db_user }}
+          DB_PASSWORD={{ db_password }}
+
+
+#cat inventory/secure_inventory.yml
+
+#ansible-vault edit inventory/secure_inventory.yml
+
+#ansible-playbook -i inventory/hosts.ini playbook.yml --ask-vault-pass
+
+
+#Change vault password
+#ansible-vault rekey inventory/secure_inventory.yml

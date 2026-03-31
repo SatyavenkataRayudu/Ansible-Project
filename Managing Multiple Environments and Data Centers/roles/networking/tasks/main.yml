@@ -1,0 +1,18 @@
+---
+- name: Configure DNS for each data center
+  lineinfile:
+    path: /etc/resolv.conf
+    line: "nameserver {{ dns_server }}"
+  when: dns_server is defined
+
+- name: Apply firewall rules based on data center
+  firewalld:
+    port: "{{ item }}/tcp"
+    state: enabled
+    permanent: yes
+  loop: "{{ firewall_allowed_ports }}"
+  when: firewall_allowed_ports is defined
+
+- name: Set timezone based on data center
+  timezone:
+    name: "{{ timezone }}"

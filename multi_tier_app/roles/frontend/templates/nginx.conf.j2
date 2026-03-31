@@ -1,0 +1,15 @@
+server {
+    listen {{ nginx_listen_port }};
+    server_name _;
+
+    location / {
+        root /var/www/html;
+        index index.html;
+    }
+
+    location /api/ {
+        proxy_pass http://{{ backend_upstream_host }}:{{ backend_upstream_port }}/;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+}

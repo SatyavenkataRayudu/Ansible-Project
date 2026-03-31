@@ -1,0 +1,24 @@
+---
+- name: Common configuration on all servers
+  hosts: all
+  become: true
+  roles:
+    - common
+
+- name: Configure database servers
+  hosts: db
+  become: true
+  roles:
+    - db
+
+- name: Configure backend app servers
+  hosts: backend
+  become: true
+  roles:
+    - backend
+
+- name: Configure frontend web servers
+  hosts: frontend
+  become: true
+  roles:
+    - frontend

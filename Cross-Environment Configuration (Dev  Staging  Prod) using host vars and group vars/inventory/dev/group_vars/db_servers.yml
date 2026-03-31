@@ -1,0 +1,4 @@
+db_name: dev_db
+db_user: dev_user
+db_password: dev_pass
+db_port: 3306

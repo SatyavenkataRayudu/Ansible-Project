@@ -1,0 +1,5 @@
+---
+- name: Ensure basic packages are installed
+  apt:
+    name: ['git', 'curl', 'vim']
+    state: present

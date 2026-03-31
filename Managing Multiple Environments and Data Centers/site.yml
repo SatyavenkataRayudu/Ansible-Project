@@ -1,0 +1,11 @@
+---
+- hosts: all
+  become: yes
+  roles:
+    - common
+    - networking
+
+
+
+    #ansible-playbook -i inventory/datacenter1 site.yml
+    #ansible-playbook -i inventory/datacenter2 site.yml

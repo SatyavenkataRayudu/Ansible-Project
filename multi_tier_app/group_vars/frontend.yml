@@ -1,0 +1,4 @@
+---
+nginx_listen_port: 80
+backend_upstream_host: backend1
+backend_upstream_port: 5000
